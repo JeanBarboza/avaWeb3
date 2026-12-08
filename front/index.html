@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="pagina">Controle de estoque</h1>
+    </header>
+    <main class="pagina">
+        <section class="ficha">
+            <h2 id="titulo-formulario">Nova movimentação</h2>
+            <form id="formulario">
+                <fieldset id="campos" aria-labelledby="titulo-formulario">
+                    <div class="dados-formulario">
+                        <div class="campo-produto">
+                            <label for="produto">Produto</label>
+                            <input id="produto" required>
+                        </div>
+                        <div>
+                            <label for="id">ID</label>
+                            <input id="id" required>
+                        </div>
+                        <div>
+                            <label for="tipo">Tipo</label>
+                            <select id="tipo" required>
+                                <option value="E">Entrada</option>
+                                <option value="S">Saída</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="quantidade">Quantidade</label>
+                            <input id="quantidade" type="number" min="1" step="1" required>
+                        </div>
+                        <div>
+                            <label for="responsavel">Responsável</label>
+                            <input id="responsavel" required>
+                        </div>
+                    </div>
+                    <div class="acoes-formulario">
+                        <button id="salvar" type="submit">Cadastrar</button>
+                        <button id="cancelar" type="button" hidden>Cancelar edição</button>
+                    </div>
+                </fieldset>
+            </form>
+            <p id="mensagem" role="status"></p>
+        </section>
+        <section class="historico">
+            <div class="cabecalho-historico">
+                <h2>Movimentações</h2>
+                <button id="buscar" type="button">Atualizar lista</button>
+            </div>
+            <div id="lista" aria-live="polite">
+                <p>Carregando movimentações...</p>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
